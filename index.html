@@ -111,23 +111,23 @@
   .taxilist-back{position:absolute;left:26.84px;top:55.87px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:300;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}
   .taxilist-locate{position:absolute;right:26.11px;top:382px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .taxilist-locate::before{content:"";width:21px;height:21px;border:2px solid #111;border-radius:50%;display:block}
-  .taxilist-panel{position:absolute;left:0;right:0;bottom:0;height:430px;background:#fff;border-top-left-radius:25px;border-top-right-radius:25px;box-shadow:0 -4px 9px rgba(0,0,0,0.06);z-index:7;padding:24px 24px 22px;overflow:hidden}
+  .taxilist-panel{position:absolute;left:0;right:0;bottom:0;height:430px;background:#fff;border-top-left-radius:25px;border-top-right-radius:25px;box-shadow:0 -4px 9px rgba(0,0,0,0.06);z-index:7;padding:23px 25px 22px;overflow:hidden}
   .taxilist-route{position:relative;padding-left:25px;margin-bottom:16px}
   .taxilist-route .point{position:relative;height:30px;display:flex;align-items:center;font-size:15px;color:#333;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .taxilist-route .point::before{content:"";position:absolute;left:-19px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:#111}
   .taxilist-route .point.drop::before{background:#d12020}
   .taxilist-route::after{content:"";position:absolute;left:2.7px;top:18px;width:1px;height:24px;background:#e1e1e1}
-  .taxilist-title{font-size:20px;font-weight:700;letter-spacing:-.38px;margin-bottom:13px}
-  .taxi-item{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:13px;border:1px solid #ececec;margin-bottom:10px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
-  .taxi-item.sel{border-color:var(--blue);background:#f4f8ff}
-  .taxi-item .ti-ico{width:56px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .taxilist-title{font-size:20px;font-weight:700;letter-spacing:-.38px;margin-bottom:12px}
+  .taxi-item{position:relative;display:flex;align-items:center;gap:17px;min-height:82px;padding:11px 0;border-radius:0;border:0;border-bottom:1px solid #eeeeee;margin-bottom:0;background:#fff;cursor:pointer;transition:background .15s,box-shadow .15s,border-radius .15s,padding .15s,margin .15s}
+  .taxi-item.sel{margin:4px -12px;padding:10px 12px;border-bottom-color:transparent;border-radius:10px;box-shadow:inset 0 0 0 1.5px #056aec;background:#fff}
+  .taxi-item .ti-ico{width:82px;height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
   .taxi-item .ti-ico img{width:100%;height:100%;object-fit:contain}
   .taxi-item .ti-body{flex:1;min-width:0}
-  .taxi-item .ti-name{font-size:17px;font-weight:600;letter-spacing:-.3px}
-  .taxi-item .ti-desc{font-size:13px;color:var(--gray-text);margin-top:2px}
-  .taxi-item .ti-cost{text-align:right;flex-shrink:0}
-  .taxi-item .ti-cost b{font-size:18px;font-weight:700;color:#000}
-  .taxi-item .ti-cost span{display:block;font-size:11px;color:var(--gray-light);margin-bottom:1px}
+  .taxi-item .ti-name{font-size:19px;font-weight:700;letter-spacing:-.36px;line-height:1.28;color:#202631}
+  .taxi-item .ti-desc{font-size:15px;color:#626770;margin-top:5px;line-height:1.3;letter-spacing:-.285px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .taxi-item .ti-cost{text-align:right;flex:0 0 96px}
+  .taxi-item .ti-cost b{font-size:18px;font-weight:500;color:#202631;letter-spacing:-.34px}
+  .taxi-item .ti-cost span{display:inline;font-size:13px;color:#626770;margin-right:4px}
 
   /* === 2. route page_start === */
   #screen-route-start{background:#fff}
@@ -177,13 +177,15 @@
   #map-direction-start{position:absolute;top:0;left:0;right:0;bottom:0}
   .fig-route-line{position:absolute;z-index:1;pointer-events:none}
   .fig-current-location{position:absolute;z-index:2;pointer-events:none}
-  .nav-card{position:absolute;left:17px;right:17px;bottom:46px;height:146px;background:var(--blue);border-radius:5px;color:#fff;padding:18px 20px;display:flex;align-items:center;gap:18px;z-index:8}
-  #screen-direction-start .nav-card{padding:0;gap:0}
-  #screen-direction-start .nav-card .arrow-big{position:absolute;left:38px;top:38px;width:70px;height:70px}
-  #screen-direction-start .nav-card .arrow-big svg{width:70px;height:80px;transform:rotate(-16deg)}
-  #screen-direction-start .nav-card .text-area{position:absolute;left:121px;top:34px;width:234px}
-  #screen-direction-start .nav-card .loc{font-size:14px;font-weight:700;line-height:1.5;margin:0;letter-spacing:-0.266px}
-  #screen-direction-start .nav-card .instr{font-size:30px;font-weight:700;line-height:1.5;letter-spacing:-0.57px}
+  .nav-card{position:absolute;left:17px;right:17px;bottom:46px;height:146px;background:var(--blue);border-radius:5px;color:#fff;padding:0;display:flex;align-items:center;gap:0;z-index:8;overflow:hidden}
+  #screen-direction-start .nav-card,#screen-direction-final .nav-card{padding:0;gap:0}
+  #screen-direction-start .nav-card .arrow-big,#screen-direction-final .nav-card .arrow-big{position:absolute;left:38px;top:38px;width:70px;height:70px}
+  #screen-direction-start .nav-card .arrow-big svg,#screen-direction-final .nav-card .arrow-big svg{width:70px;height:80px}
+  #screen-direction-start .nav-card .arrow-big svg{transform:rotate(-16deg)}
+  #screen-direction-final .nav-card .arrow-big svg{transform:rotate(0deg)}
+  #screen-direction-start .nav-card .text-area,#screen-direction-final .nav-card .text-area{position:absolute;left:121px;top:21px;width:234px}
+  #screen-direction-start .nav-card .loc,#screen-direction-final .nav-card .loc{font-size:14px;font-weight:700;line-height:1.5;margin:0;letter-spacing:-0.266px;white-space:nowrap}
+  #screen-direction-start .nav-card .instr,#screen-direction-final .nav-card .instr{font-size:30px;font-weight:700;line-height:1.5;letter-spacing:-0.57px}
   .nav-card .arrow-big{width:62px;height:75px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
   .nav-card .text-area{flex:1}
   .nav-card .loc{font-size:14px;font-weight:700;letter-spacing:-0.266px;margin-bottom:4px}
@@ -344,8 +346,8 @@
         </div>
         <div class="taxilist-title">어떤 택시로 갈까요?</div>
 
-        <div class="taxi-item sel" onclick="go('screen-call')">
-          <div class="ti-ico"><img data-fig="taxi_fifth" alt="일반호출" /></div>
+        <div class="taxi-item sel" data-taxi="general" onclick="selectTaxi('general')">
+          <div class="ti-ico"><img data-fig="taxi_general2" alt="일반호출" /></div>
           <div class="ti-body">
             <div class="ti-name">일반호출</div>
             <div class="ti-desc">가까운 일반 중형 택시</div>
@@ -353,22 +355,22 @@
           <div class="ti-cost"><span>예상</span><b>4,800원</b></div>
         </div>
 
-        <div class="taxi-item">
-          <div class="ti-ico"><img data-fig="taxi_blue" alt="블루" /></div>
+        <div class="taxi-item" data-taxi="venti" onclick="selectTaxi('venti')">
+          <div class="ti-ico"><img data-fig="taxi_venti" alt="벤티" /></div>
           <div class="ti-body">
-            <div class="ti-name">블루</div>
-            <div class="ti-desc">바로 배차되는 우선 호출</div>
+            <div class="ti-name">벤티</div>
+            <div class="ti-desc">더 넓고 편안한 대형 차량</div>
           </div>
-          <div class="ti-cost"><span>예상</span><b>6,300원</b></div>
+          <div class="ti-cost"><span>예상</span><b>9,800원</b></div>
         </div>
 
-        <div class="taxi-item">
-          <div class="ti-ico"><img data-fig="taxi_black" alt="모범·대형" /></div>
+        <div class="taxi-item" data-taxi="bluepartners" onclick="selectTaxi('bluepartners')">
+          <div class="ti-ico"><img data-fig="taxi_bluepartners" alt="블루파트너스" /></div>
           <div class="ti-body">
-            <div class="ti-name">모범·대형</div>
-            <div class="ti-desc">넓고 편안한 대형 차량</div>
+            <div class="ti-name">블루파트너스</div>
+            <div class="ti-desc">부르면 바로 배차되는 제휴 택시</div>
           </div>
-          <div class="ti-cost"><span>예상</span><b>9,500원</b></div>
+          <div class="ti-cost"><span>예상</span><b>6,200원</b></div>
         </div>
       </div>
     </div>
@@ -476,7 +478,7 @@
           <span class="div"></span>
           <span class="driver">김운정 기사님</span>
         </div>
-        <div style="text-align:center;color:#534f4f;font-size:14px;margin-top:4px">쏘나타</div>
+        <div class="ti-model" style="text-align:center;color:#534f4f;font-size:14px;margin-top:4px">쏘나타</div>
         <div class="ti-msgrow">
           <div class="msg">📨 열심히 달려가고 있습니다. 잠시만 기다려주세요.</div>
           <div class="call-btn">📞</div>
@@ -627,9 +629,12 @@ function svgURI(svg){ return 'data:image/svg+xml,' + encodeURIComponent(svg.trim
 
 const FIG = {
   taxi_fifth: 'assets/figma/taxi_general.png',
+  taxi_general2: 'assets/figma/taxi_general2.png',
   taxi_route: 'assets/figma/taxi_general.png',
   taxi_blue: 'assets/figma/taxi_general.png',
   taxi_black: 'assets/figma/taxi_general.png',
+  taxi_venti: 'assets/figma/taxi_venti.png',
+  taxi_bluepartners: 'assets/figma/taxi_bluepartners.png',
   walker: 'assets/figma/walker_start.svg',
   card_hana: 'assets/figma/card_hana.png',
   pin_arrive: 'assets/figma/pin_arrive.png',
@@ -659,6 +664,46 @@ const COORDS = {
   destination:{lat:37.59576, lng:127.02132, name:"운정그린캠퍼스 주차장"}
 };
 
+const TAXI_OPTIONS = {
+  general: {
+    name: '일반호출',
+    typePrimary: '중형',
+    typeSecondary: '대형',
+    price: '4,800원',
+    fig: 'taxi_general2',
+    routeFig: 'taxi_general2',
+    plate: '서울 37 바 1234',
+    driver: '김운정 기사님',
+    model: '쏘나타',
+    arrival: '차량 도착까지 약 3분'
+  },
+  venti: {
+    name: '벤티',
+    typePrimary: '대형',
+    typeSecondary: '넓은 차량',
+    price: '9,800원',
+    fig: 'taxi_venti',
+    routeFig: 'taxi_venti',
+    plate: '서울 52 자 7788',
+    driver: '박성북 기사님',
+    model: '벤티',
+    arrival: '차량 도착까지 약 4분'
+  },
+  bluepartners: {
+    name: '블루파트너스',
+    typePrimary: '제휴',
+    typeSecondary: '우선배차',
+    price: '6,200원',
+    fig: 'taxi_bluepartners',
+    routeFig: 'taxi_bluepartners',
+    plate: '서울 28 아 6200',
+    driver: '이운정 기사님',
+    model: '블루파트너스',
+    arrival: '차량 도착까지 약 2분'
+  }
+};
+let selectedTaxiKey = 'general';
+
 // 화면 전환
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -671,14 +716,19 @@ function go(id){
     case 'screen-taxi-list':      initMapTaxiList(); break;
     case 'screen-call':
       resetCallSearch();
+      applyTaxiSelection();
       initMapCall();
       break;
-    case 'screen-route-start':    initMapRouteStart(); break;
+    case 'screen-route-start':
+      applyTaxiSelection();
+      initMapRouteStart();
+      break;
     case 'screen-direction-start':
       initMapDirectionStart();
       runFirstWalkFlow();
       break;
     case 'screen-taxi-info':
+      applyTaxiSelection();
       initMapTaxiInfo();
       runTaxiToArriveFlow();
       break;
@@ -686,7 +736,10 @@ function go(id){
       runArriveToHandoffFlow();
       break;
     case 'screen-handoff':        initMapHandoff(); break;
-    case 'screen-route-final':    initMapRouteFinal(); break;
+    case 'screen-route-final':
+      applyTaxiSelection();
+      initMapRouteFinal();
+      break;
     case 'screen-direction-final':
       initMapDirectionFinal();
       runSecondWalkFlow();
@@ -699,6 +752,49 @@ function collapseCallSearch(){
 }
 function resetCallSearch(){
   document.getElementById('screen-call')?.classList.remove('search-collapsed');
+}
+
+function selectedTaxi(){
+  return TAXI_OPTIONS[selectedTaxiKey] || TAXI_OPTIONS.general;
+}
+function setImgByFig(img, figKey){
+  if(img && FIG[figKey]) img.src = FIG[figKey];
+}
+function selectTaxi(key){
+  selectedTaxiKey = TAXI_OPTIONS[key] ? key : 'general';
+  document.querySelectorAll('#screen-taxi-list .taxi-item').forEach(item=>{
+    item.classList.toggle('sel', item.dataset.taxi === selectedTaxiKey);
+  });
+  applyTaxiSelection();
+  go('screen-call');
+}
+function applyTaxiSelection(){
+  const taxi = selectedTaxi();
+  const callPanel = document.querySelector('#screen-call .call-panel');
+  if(callPanel){
+    setImgByFig(callPanel.querySelector('.taxi-icon img'), taxi.fig);
+    const name = callPanel.querySelector('.row1 .name');
+    const types = callPanel.querySelector('.types');
+    const price = callPanel.querySelector('.price .est b');
+    if(name) name.innerHTML = `${taxi.name} <span class="chev">▾</span>`;
+    if(types) types.innerHTML = `<span class="t active">${taxi.typePrimary}</span><span class="t">${taxi.typeSecondary}</span>`;
+    if(price) price.textContent = taxi.price;
+  }
+  document.querySelectorAll('#screen-route-start .route-illu .car img,#screen-route-final .route-illu .car img').forEach(img=>{
+    setImgByFig(img, taxi.routeFig);
+  });
+  const info = document.querySelector('#screen-taxi-info');
+  if(info){
+    setImgByFig(info.querySelector('.ti-car img'), taxi.routeFig);
+    const sub = info.querySelector('.ti-h .sub');
+    const plate = info.querySelector('.plate');
+    const driver = info.querySelector('.driver');
+    const model = info.querySelector('.ti-model');
+    if(sub) sub.textContent = `··· ${taxi.arrival}`;
+    if(plate) plate.textContent = taxi.plate;
+    if(driver) driver.textContent = taxi.driver;
+    if(model) model.textContent = taxi.model;
+  }
 }
 
 function confirmCall(){
