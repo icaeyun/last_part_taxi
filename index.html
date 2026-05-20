@@ -31,15 +31,36 @@
   @keyframes fade{from{opacity:0}to{opacity:1}}
 
   /* === 1. 호출 확정 === */
+  #screen-overview{background:var(--map-bg)}
+  #map-overview{position:absolute;inset:0;background:var(--map-bg)}
+  .overview-back{position:absolute;left:26.84px;top:55.87px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:300;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer}
+  .overview-reserve{position:absolute;left:25.34px;top:580px;width:103px;height:37px;border-radius:23px;background:#4f5763;color:#fff;z-index:8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;letter-spacing:-.304px}
+  .overview-locate{position:absolute;right:26.11px;top:577.13px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .overview-locate::before{content:"";width:21px;height:21px;border:2px solid #111;border-radius:50%;display:block}
+  .overview-locate::after{content:"";position:absolute;width:30px;height:2px;background:#111;box-shadow:14px 0 0 -13px transparent}
+  .overview-panel{position:absolute;left:0;right:0;bottom:0;height:239px;background:#fff;border-top-left-radius:25px;border-top-right-radius:25px;z-index:7;padding:19px 25.5px 22px;overflow:hidden}
+  .overview-route{position:relative;padding-left:31.57px}
+  .overview-route::after{content:"";position:absolute;left:5.8px;right:5px;top:39.5px;height:1px;background:#e1e1e1}
+  .overview-route .point{position:relative;height:46.34px;display:flex;align-items:flex-start;font-size:20px;line-height:1.5;letter-spacing:-.38px;white-space:nowrap}
+  .overview-route .point::before{content:"";position:absolute;left:-18.09px;top:11.84px;width:6.32px;height:6.32px;border-radius:50%;background:#111}
+  .overview-route .point.drop::before{background:#d12020}
+  .overview-chips{display:flex;gap:11px;margin:19.5px 0 13.44px 5.8px}
+  .overview-chip{height:37px;border-radius:23px;background:#f5f6f7;color:#626770;display:flex;align-items:center;justify-content:center;padding:0 18px;font-size:15px;font-weight:600;white-space:nowrap}
+  .overview-chip.active{background:#fff;border:1px solid #d9d9d9;color:#111}
+  .overview-cta{height:53px;border-radius:4px;background:#066aeb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;letter-spacing:-.342px;cursor:pointer}
+
   #screen-call{background:var(--map-bg)}
   #map-call{position:absolute;top:0;left:0;right:0;height:540px;background:var(--map-bg)}
   .search-bar{position:absolute;top:75px;left:50%;transform:translateX(-50%);width:361px;height:46px;background:#fff;border-radius:26px;display:flex;align-items:center;padding:0 14px;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);z-index:5}
-  .search-bar .x{font-size:18px;color:#666;width:18px;flex-shrink:0;text-align:center;font-weight:300}
+  .search-bar .x{font-size:18px;color:#666;width:18px;flex-shrink:0;text-align:center;font-weight:300;cursor:pointer}
   .search-bar .from,.search-bar .to{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.3px}
   .search-bar .from{flex:0 1 auto}
   .search-bar .to{flex:1;min-width:0}
   .search-bar .arr{color:#bbb;font-size:14px;flex-shrink:0}
   .search-bar .voice{width:24px;height:26px;border-radius:11px;background:linear-gradient(to left,rgba(255,255,255,0.62),rgba(255,255,255,0.1));border:1px solid #eee;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .call-back{position:absolute;left:26.84px;top:55.87px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:none;align-items:center;justify-content:center;font-size:30px;font-weight:300;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}
+  #screen-call.search-collapsed .search-bar{display:none}
+  #screen-call.search-collapsed .call-back{display:flex}
 
   .pin{position:absolute;width:63px;height:47px;z-index:6;text-align:center}
   .pin .label{width:63px;height:31px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px}
@@ -52,7 +73,7 @@
   .map-pin-marker{width:76px;text-align:center;color:var(--pin-color,#2d354c);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.18))}
   .map-pin-marker .mp-label{height:34px;min-width:76px;padding:0 14px;background:var(--pin-color,#2d354c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;letter-spacing:-0.32px;white-space:nowrap;border-radius:0}
   .map-pin-marker .mp-stem{width:2px;height:17px;background:var(--pin-color,#2d354c);margin:0 auto}
-  .map-pin-marker .mp-dot{width:14px;height:14px;border-radius:50%;background:var(--pin-color,#2d354c);margin:0 auto}
+  .map-pin-marker .mp-dot{width:6.15px;height:6.15px;border-radius:50%;background:var(--pin-color,#2d354c);margin:0 auto}
   .map-pin-marker.figma-call-pin{position:relative;width:63px;height:46.939px;filter:none}
   .map-pin-marker.figma-call-pin .mp-label{position:absolute;left:0;top:0;width:63px;min-width:63px;height:31px;padding:0;background:var(--pin-color,#2d354c);font-size:16px;font-weight:600;letter-spacing:-0.304px;line-height:1.5}
   .map-pin-marker.figma-call-pin .mp-stem{position:absolute;left:31.5px;top:29.93px;width:1px;height:13.94px;margin:0;transform:translateX(-50%);background:var(--pin-color,#2d354c)}
@@ -84,6 +105,30 @@
   .call-panel .price .est b{font-size:20px;font-weight:600;color:#000}
   .call-panel .cta{position:absolute;left:25px;right:25px;bottom:21px;height:53px;background:var(--blue2);color:#fff;font-size:18px;font-weight:400;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 
+  /* === 1-b. 택시 선택 (중간 리스트 화면) === */
+  #screen-taxi-list{background:var(--map-bg)}
+  #map-taxi-list{position:absolute;inset:0;background:var(--map-bg)}
+  .taxilist-back{position:absolute;left:26.84px;top:55.87px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:300;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}
+  .taxilist-locate{position:absolute;right:26.11px;top:382px;width:42.74px;height:42.74px;border-radius:50%;background:#fff;z-index:8;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .taxilist-locate::before{content:"";width:21px;height:21px;border:2px solid #111;border-radius:50%;display:block}
+  .taxilist-panel{position:absolute;left:0;right:0;bottom:0;height:430px;background:#fff;border-top-left-radius:25px;border-top-right-radius:25px;box-shadow:0 -4px 9px rgba(0,0,0,0.06);z-index:7;padding:24px 24px 22px;overflow:hidden}
+  .taxilist-route{position:relative;padding-left:25px;margin-bottom:16px}
+  .taxilist-route .point{position:relative;height:30px;display:flex;align-items:center;font-size:15px;color:#333;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .taxilist-route .point::before{content:"";position:absolute;left:-19px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:#111}
+  .taxilist-route .point.drop::before{background:#d12020}
+  .taxilist-route::after{content:"";position:absolute;left:2.7px;top:18px;width:1px;height:24px;background:#e1e1e1}
+  .taxilist-title{font-size:20px;font-weight:700;letter-spacing:-.38px;margin-bottom:13px}
+  .taxi-item{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:13px;border:1px solid #ececec;margin-bottom:10px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+  .taxi-item.sel{border-color:var(--blue);background:#f4f8ff}
+  .taxi-item .ti-ico{width:56px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .taxi-item .ti-ico img{width:100%;height:100%;object-fit:contain}
+  .taxi-item .ti-body{flex:1;min-width:0}
+  .taxi-item .ti-name{font-size:17px;font-weight:600;letter-spacing:-.3px}
+  .taxi-item .ti-desc{font-size:13px;color:var(--gray-text);margin-top:2px}
+  .taxi-item .ti-cost{text-align:right;flex-shrink:0}
+  .taxi-item .ti-cost b{font-size:18px;font-weight:700;color:#000}
+  .taxi-item .ti-cost span{display:block;font-size:11px;color:var(--gray-light);margin-bottom:1px}
+
   /* === 2. route page_start === */
   #screen-route-start{background:#fff}
   #map-route-start{position:absolute;top:0;left:0;right:0;height:471px}
@@ -103,22 +148,29 @@
   #screen-route-start .route-illu .walker{order:1;position:absolute;left:17.17px;top:0;width:126.95px;height:127px}
   #screen-route-start .route-illu .dots{order:2;position:absolute;left:0;top:62.93px;width:30.9px;height:5.72px;margin:0;display:block}
   #screen-route-start .route-illu .dots span{display:none}
-  #screen-route-start .route-illu .dots:before{content:"";position:absolute;inset:0;background:url("https://www.figma.com/api/mcp/asset/a2cc9f6c-67a0-4fe6-957a-107a2cac2910") center/contain no-repeat}
+  #screen-route-start .route-illu .dots:before{content:"";position:absolute;inset:0;background:url("assets/figma/walk_dots.svg") center/contain no-repeat}
   #screen-route-start .route-illu .car{order:3;position:absolute;left:144.25px;top:24.03px;width:134.92px;height:93.9px}
   #screen-route-start .route-illu .car img{transform:scaleX(-1);transform-origin:center center}
   #screen-route-final .route-illu{margin:57.5px auto 0;width:303.065px;height:127px;gap:0;align-items:flex-start;justify-content:flex-start;position:relative}
   #screen-route-final .route-illu .car{order:1;position:absolute;left:0;top:24.03px;width:134.92px;height:93.9px}
   #screen-route-final .route-illu .dots{order:2;position:absolute;left:158.91px;top:62.93px;width:30.9px;height:5.72px;margin:0;display:block}
   #screen-route-final .route-illu .dots span{display:none}
-  #screen-route-final .route-illu .dots:before{content:"";position:absolute;inset:0;background:url("https://www.figma.com/api/mcp/asset/b408ecd7-f8e8-4849-b259-bad107485dcc") center/contain no-repeat}
+  #screen-route-final .route-illu .dots:before{content:"";position:absolute;inset:0;background:url("assets/figma/walk_dots.svg") center/contain no-repeat}
   #screen-route-final .route-illu .walker{order:3;position:absolute;left:176.09px;top:0;width:126.98px;height:127px}
   .route-buttons{position:absolute;left:25px;right:25px;bottom:21px;display:flex;gap:10px}
   .btn-primary{flex:1;height:53px;background:var(--blue);color:#fff;font-weight:700;font-size:18px;border-radius:4px;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .btn-secondary{flex:1;height:53px;background:#fff;color:var(--blue);font-weight:500;font-size:18px;border:0.5px solid #534f4f;border-radius:4px;cursor:pointer}
   .eta-pill{position:absolute;top:266px;left:23px;height:34px;display:flex;align-items:stretch;border-radius:3px;overflow:visible;box-shadow:0 1px 3px rgba(0,0,0,0.15);font-size:15px;font-weight:500;z-index:6}
-  .eta-pill::after{content:"";position:absolute;left:68px;top:28px;width:4px;height:19px;background:#111;border-radius:2px;z-index:-1}
+  .eta-pill::after{content:"";position:absolute;left:68px;top:28px;width:1px;height:13.94px;background:#111;border-radius:1px;z-index:-1}
+  .eta-pill::before{content:"";position:absolute;left:65.43px;top:38.79px;width:6.15px;height:6.15px;background:#111;border-radius:50%;z-index:-1}
   .eta-pill .lbl{background:var(--blue);color:#fff;padding:5px 11px 6px;display:flex;align-items:center}
   .eta-pill .val{background:#fff;color:#000;padding:5px 17px 6px;display:flex;align-items:center}
+  #screen-route-start > .eta-pill,#screen-route-final > .eta-pill,#screen-handoff > .eta-pill{display:none}
+  .map-eta-marker{height:34px;display:flex;align-items:stretch;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.15);font-size:15px;font-weight:500;white-space:nowrap;position:relative}
+  .map-eta-marker::after{content:"";position:absolute;left:68px;top:28px;width:1px;height:13.94px;background:#111;border-radius:1px;z-index:-1}
+  .map-eta-marker::before{content:"";position:absolute;left:65.43px;top:38.79px;width:6.15px;height:6.15px;background:#111;border-radius:50%;z-index:-1}
+  .map-eta-marker .eta-lbl{background:var(--blue);color:#fff;padding:5px 11px 6px;display:flex;align-items:center}
+  .map-eta-marker .eta-val{background:#fff;color:#000;padding:5px 17px 6px;display:flex;align-items:center}
 
   /* === 3. direction page_start === */
   #screen-direction-start{background:#dce9f1}
@@ -136,15 +188,27 @@
   .nav-card .text-area{flex:1}
   .nav-card .loc{font-size:14px;font-weight:700;letter-spacing:-0.266px;margin-bottom:4px}
   .nav-card .instr{font-size:26px;font-weight:700;line-height:1.3;letter-spacing:-0.5px}
+  .walk-current-marker{position:relative;width:82px;height:82px;pointer-events:none;transform:rotate(var(--walk-rotation,0deg));transition:transform .18s linear}
+  .walk-current-marker .pulse{position:absolute;inset:0;border-radius:50%;background:rgba(255,0,0,.2);animation:walkPulse 1.65s ease-in-out infinite}
+  .walk-current-marker .blue-tail{position:absolute;left:40px;top:35px;width:41px;height:12px;background:#2f7de1;border-radius:0 6px 6px 0;transform-origin:left center;animation:tailShrink 7s linear forwards}
+  .walk-current-marker .blue-tail::after{content:"";position:absolute;right:4px;top:3px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid rgba(255,255,255,.85)}
+  .walk-current-marker .core{position:absolute;left:22px;top:22px;width:38px;height:38px;border-radius:50%;background:#ff0b0b;border:5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+  .walk-heading-arrow{position:absolute;width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:31px solid #ff0b0b;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));z-index:7;pointer-events:none}
+  .walk-heading-arrow::after{content:"";position:absolute;left:-32px;top:-19px;width:0;height:0;border-top:19px solid transparent;border-bottom:19px solid transparent;border-left:33px solid #111;z-index:-1}
+  #screen-direction-start .walk-heading-arrow{right:12px;top:534px;transform:rotate(-10deg)}
+  #screen-direction-final .walk-heading-arrow{right:18px;top:525px;transform:rotate(2deg)}
+  @keyframes walkPulse{0%,100%{transform:scale(.9);opacity:.78}50%{transform:scale(1.08);opacity:.46}}
+  @keyframes tailShrink{0%{transform:scaleX(1);opacity:1}82%{transform:scaleX(.18);opacity:.72}100%{transform:scaleX(0);opacity:0}}
 
   /* === 4. nav alert === */
-  .alert-overlay-wrong{position:absolute;inset:0;background:rgba(255,1,1,0.23);z-index:50;display:none;align-items:flex-start;justify-content:center;padding-top:370px}
-  .alert-overlay-correct{position:absolute;inset:0;background:transparent;z-index:50;display:none;align-items:flex-start;justify-content:center;padding-top:370px}
+  .alert-overlay-wrong{position:absolute;inset:0;background:rgba(255,1,1,0.08);z-index:50;display:none;align-items:flex-start;justify-content:center;padding-top:370px}
+  .alert-overlay-correct{position:absolute;inset:0;background:rgba(1,175,70,0.03);z-index:50;display:none;align-items:flex-start;justify-content:center;padding-top:370px}
   .alert-overlay-wrong.show,.alert-overlay-correct.show{display:flex;animation:fade .25s ease both}
   .alert-card{width:368px;height:132px;border-radius:25px;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:24px;font-weight:700;text-align:center;letter-spacing:-0.5px;line-height:1.4;gap:14px}
-  .alert-card.wrong{background:var(--red-strong)}
-  .alert-card.correct{background:var(--green)}
+  .alert-card.wrong{background:rgba(209,0,0,0.82)}
+  .alert-card.correct{background:rgba(1,175,70,0.82)}
   .alert-card .icon{width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .alert-card .msg{flex:1}
 
   /* === 5. taxi info === */
   #screen-taxi-info{background:var(--map-bg)}
@@ -179,17 +243,17 @@
   .ti-notice .ic{width:17px;height:17px;border-radius:50%;background:transparent;border:1px solid var(--gray-light);color:var(--gray-light);font-size:11px;display:flex;align-items:center;justify-content:center}
   .ti-notice .arr{margin-left:auto;color:var(--gray-light)}
 
-  /* === 6. arrive (Figma node 18:6) === */
+  /* === 6. arrive (Figma node 34:6) === */
   #screen-arrive{background:#dce9f1}
   .arrive-wrap{position:relative;width:100%;height:100%}
   .arrive-title{position:absolute;top:198.65px;left:0;right:0;text-align:center;color:#056aec;font-size:40px;font-weight:700;letter-spacing:-0.76px;line-height:1.5;white-space:nowrap}
   .arrive-rings{position:absolute;left:25.25px;top:198.65px;width:351.5px;height:351.5px;pointer-events:none}
-  .ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(5,106,236,0.45);box-sizing:border-box}
-  .ring.r1{left:50%;top:50%;width:166.831px;height:166.831px;transform:translate(-50%,-50%)}
-  .ring.r2{left:50%;top:50%;width:244.89px;height:244.89px;transform:translate(-50%,-50%)}
-  .ring.r3{left:0;top:0;width:351.5px;height:351.5px}
+  .ring{position:absolute;border-radius:50%;box-sizing:border-box;background:center/contain no-repeat}
+  .ring.r1{left:50%;top:50%;width:166.831px;height:166.831px;transform:translate(-50%,-50%);background-image:url("assets/figma/arrive_ring_inner.png")}
+  .ring.r2{left:50%;top:50%;width:244.89px;height:244.89px;transform:translate(-50%,-50%);background-image:url("assets/figma/arrive_ring_mid.png")}
+  .ring.r3{left:0;top:0;width:351.5px;height:351.5px;background-image:url("assets/figma/arrive_ring_outer.png")}
   .arrive-pin{position:absolute;left:50%;top:300.33px;transform:translateX(-50%);width:117.913px;height:148.129px;overflow:hidden}
-  .arrive-pin img{position:absolute;width:348.21%;height:161.45%;left:-137.11%;top:-39.08%;max-width:none;object-fit:fill}
+  .arrive-pin img{position:absolute;height:161.45%;left:-137.11%;top:-39.08%;width:348.21%;max-width:none;object-fit:fill}
   .arrive-dest{position:absolute;top:550.15px;left:0;right:0;text-align:center;color:#534f4f;font-size:24px;font-weight:700;line-height:1.5;letter-spacing:-0.456px}
 
   /* === 7. 오른쪽 문으로 하차하세요 (direction page) === */
@@ -215,7 +279,7 @@
   #screen-final{background:var(--map-bg)}
   .final-title{position:absolute;top:278.27px;left:0;right:0;text-align:center;color:#056aec;font-size:36px;font-weight:700;letter-spacing:-0.684px;line-height:1.5;white-space:nowrap}
   .final-illu{position:absolute;left:68.49px;top:356.97px;width:265.017px;height:266.727px;overflow:hidden;transform:none}
-  .final-illu img{position:absolute;width:230.01%;height:133.12%;left:-56.89%;top:-20.73%;max-width:none;object-fit:fill}
+  .final-illu img{position:absolute;height:133.12%;left:-56.89%;top:-20.73%;width:230.01%;max-width:none;object-fit:fill}
 
   .fig-route-final-line{position:absolute;left:88.85px;top:255.5px;width:83.047px;height:475.5px;z-index:5;pointer-events:none}
   .fig-route-final-line img{width:100%;height:100%;display:block}
@@ -224,7 +288,7 @@
   .fig-handoff-loc{position:absolute;left:69px;top:253px;width:38.052px;height:51.242px;z-index:6;pointer-events:none}
   .fig-handoff-loc img{width:100%;height:100%;display:block}
 
-  .auto-badge{position:absolute;top:54px;right:14px;background:rgba(5,106,236,0.92);color:#fff;font-size:11px;padding:4px 10px;border-radius:11px;z-index:200;font-weight:500;display:flex;align-items:center;gap:6px}
+  .auto-badge{position:absolute;top:54px;right:14px;background:rgba(5,106,236,0.92);color:#fff;font-size:11px;padding:4px 10px;border-radius:11px;z-index:200;font-weight:500;display:none;align-items:center;gap:6px}
   .auto-badge .blink{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s linear infinite}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 
@@ -245,12 +309,77 @@
 <div class="device">
   <div class="phone" id="phone">
 
+    <!-- 0. 경로 확인 -->
+    <div class="screen active" id="screen-overview">
+      <div class="statusbar"><span>15:33</span><span class="right">●●●● ◗ ▮</span></div>
+      <div id="map-overview"></div>
+      <div class="overview-back">‹</div>
+      <div class="overview-reserve">예약하기</div>
+      <div class="overview-locate"></div>
+      <div class="overview-panel">
+        <div class="overview-route">
+          <div class="point">승차지: 성신여자대학교 성미료</div>
+          <div class="point drop">하차지: 성신여대 운정그린캠퍼스 주차장</div>
+        </div>
+        <div class="overview-chips">
+          <div class="overview-chip">추천</div>
+          <div class="overview-chip active">일반</div>
+          <div class="overview-chip">블루파트너스</div>
+          <div class="overview-chip">벤티</div>
+        </div>
+        <div class="overview-cta" onclick="go('screen-taxi-list')">확정하기</div>
+      </div>
+    </div>
+
+    <!-- 1-b. 택시 선택 (중간 리스트 화면) -->
+    <div class="screen" id="screen-taxi-list">
+      <div class="statusbar"><span>15:33</span><span class="right">●●●● ◗ ▮</span></div>
+      <div id="map-taxi-list"></div>
+      <div class="taxilist-back" onclick="go('screen-overview')">‹</div>
+      <div class="taxilist-locate"></div>
+      <div class="taxilist-panel">
+        <div class="taxilist-route">
+          <div class="point">성신여자대학교 성미료</div>
+          <div class="point drop">성신여대 운정그린캠퍼스 주차장</div>
+        </div>
+        <div class="taxilist-title">어떤 택시로 갈까요?</div>
+
+        <div class="taxi-item sel" onclick="go('screen-call')">
+          <div class="ti-ico"><img data-fig="taxi_fifth" alt="일반호출" /></div>
+          <div class="ti-body">
+            <div class="ti-name">일반호출</div>
+            <div class="ti-desc">가까운 일반 중형 택시</div>
+          </div>
+          <div class="ti-cost"><span>예상</span><b>4,800원</b></div>
+        </div>
+
+        <div class="taxi-item">
+          <div class="ti-ico"><img data-fig="taxi_blue" alt="블루" /></div>
+          <div class="ti-body">
+            <div class="ti-name">블루</div>
+            <div class="ti-desc">바로 배차되는 우선 호출</div>
+          </div>
+          <div class="ti-cost"><span>예상</span><b>6,300원</b></div>
+        </div>
+
+        <div class="taxi-item">
+          <div class="ti-ico"><img data-fig="taxi_black" alt="모범·대형" /></div>
+          <div class="ti-body">
+            <div class="ti-name">모범·대형</div>
+            <div class="ti-desc">넓고 편안한 대형 차량</div>
+          </div>
+          <div class="ti-cost"><span>예상</span><b>9,500원</b></div>
+        </div>
+      </div>
+    </div>
+
     <!-- 1. 호출 확정 -->
-    <div class="screen active" id="screen-call">
+    <div class="screen" id="screen-call">
       <div class="statusbar"><span>15:33</span><span class="right">●●●● ◗ ▮</span></div>
       <div id="map-call"></div>
+      <div class="call-back" onclick="go('screen-overview')">‹</div>
       <div class="search-bar">
-        <span class="x">×</span>
+        <span class="x" onclick="collapseCallSearch()">×</span>
         <span class="from">성신여자대학교 성미료</span>
         <span class="arr">›</span>
         <span class="to">성신여대 운정그린캠퍼스 주차장</span>
@@ -309,15 +438,16 @@
     <div class="screen" id="screen-direction-start">
       <div class="statusbar dark"><span>15:33</span><span class="right">●●●● ◗ ▮</span></div>
       <div id="map-direction-start"></div>
+      <div class="walk-heading-arrow" aria-hidden="true"></div>
       <div class="auto-badge"><span class="blink"></span>자동 진행</div>
       <div class="alert-overlay-wrong" id="alert-wrong-1">
         <div class="alert-card wrong">
           <div class="icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 22h20L12 2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v6M12 18v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <div>탑승 위치와<br/>현위치가 반대입니다</div>
+          <div class="msg">길 건너편에 있어요<br/>탑승 위치 쪽으로 이동하세요</div>
         </div>
       </div>
       <div class="alert-overlay-correct" id="alert-correct-1">
-        <div class="alert-card correct"><div>경로에 맞게<br/>잘 가고 있습니다</div></div>
+        <div class="alert-card correct"><div class="msg">경로에 맞게<br/>잘 가고 있습니다</div></div>
       </div>
       <div class="nav-card">
         <div class="arrow-big">
@@ -438,15 +568,16 @@
     <div class="screen" id="screen-direction-final">
       <div class="statusbar dark"><span>15:33</span><span class="right">●●●● ◗ ▮</span></div>
       <div id="map-direction-final"></div>
+      <div class="walk-heading-arrow" aria-hidden="true"></div>
       <div class="auto-badge"><span class="blink"></span>자동 진행</div>
       <div class="alert-overlay-wrong" id="alert-wrong-2">
         <div class="alert-card wrong">
           <div class="icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 22h20L12 2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v6M12 18v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <div>경로를 벗어났어요<br/>방향을 다시 확인하세요</div>
+          <div class="msg">방향이 달라요<br/>왼쪽으로 이동하세요</div>
         </div>
       </div>
       <div class="alert-overlay-correct" id="alert-correct-2">
-        <div class="alert-card correct"><div>도착지에 거의 다 왔어요<br/>잘 가고 있습니다</div></div>
+        <div class="alert-card correct"><div class="msg">경로에 맞게<br/>잘 가고 있습니다</div></div>
       </div>
       <div class="nav-card">
         <div class="arrow-big">
@@ -473,7 +604,9 @@
 
 <button class="dev-toggle" onclick="document.querySelector('.dev-jump').classList.toggle('hidden')">flow▼</button>
 <div class="dev-jump hidden">
-  <button onclick="go('screen-call')">1.호출</button>
+  <button onclick="go('screen-overview')">0.경로확인</button>
+  <button onclick="go('screen-taxi-list')">1.택시선택</button>
+  <button onclick="go('screen-call')">1-b.호출</button>
   <button onclick="go('screen-route-start')">2.route1</button>
   <button onclick="go('screen-direction-start')">3.dir1</button>
   <button onclick="go('screen-taxi-info')">5.taxi</button>
@@ -487,25 +620,27 @@
 
 <script>
 // ============================================================
-// Figma 이미지 자산 (피그마에서 노출된 URL — 시연 기간용)
+// Figma 자산 — 임시 MCP URL을 로컬 assets 경로로 고정.
+// GitHub Pages 배포 뒤에도 깨지지 않도록 Figma에서 추출한 PNG를 참조한다.
 // ============================================================
+function svgURI(svg){ return 'data:image/svg+xml,' + encodeURIComponent(svg.trim()); }
+
 const FIG = {
-  taxi_fifth: 'https://www.figma.com/api/mcp/asset/8cc45527-df48-469e-ad49-21e154057f6a',
-  card_hana:  'https://www.figma.com/api/mcp/asset/9f0e9af9-d28d-4456-9864-2d02f98a2529',
-  walker:     'https://www.figma.com/api/mcp/asset/3ba187d1-ddcd-4d41-b585-1a1f91301438',
-  taxi_route: 'https://www.figma.com/api/mcp/asset/903e9135-424b-47f6-af83-4d6a50b18bfd',
-  pin_3d:     'https://www.figma.com/api/mcp/asset/9d27e822-a8cc-477e-96e5-75915e8e0b7e',
-  pin_arrive: 'https://www.figma.com/api/mcp/asset/72602382-78cf-4d26-b4df-3256c35d0a6b',
-  character:  'https://www.figma.com/api/mcp/asset/1819fcd7-06d1-4314-92d5-3de8f46a4e3e',
-  character_final: 'https://www.figma.com/api/mcp/asset/b8d4efbb-7f99-4403-a1b5-766c2beecdbb',
-  route_start_line: 'https://www.figma.com/api/mcp/asset/9cd9d1ef-cd88-40fa-a608-230d2e611edf',
-  current_location_start: 'https://www.figma.com/api/mcp/asset/35b73c7d-6726-4e4a-acc3-24ece9966967',
-  map_handoff: 'https://www.figma.com/api/mcp/asset/4e945f6d-4863-4088-a21f-d7f3f75662a8',
-  handoff_line: 'https://www.figma.com/api/mcp/asset/29ef2559-d42b-48ec-821a-7f1a15db5bec',
-  current_location_handoff: 'https://www.figma.com/api/mcp/asset/3ab18b7a-6a25-4d33-83fa-36da23a2d731',
-  map_route_final: 'https://www.figma.com/api/mcp/asset/03e7a7cd-86b0-4832-a148-63697ad8c92d',
-  route_final_line: 'https://www.figma.com/api/mcp/asset/b774bb6f-0c29-4ef0-aebf-90f2a2bb3f52',
+  taxi_fifth: 'assets/figma/taxi_general.png',
+  taxi_route: 'assets/figma/taxi_general.png',
+  taxi_blue: 'assets/figma/taxi_general.png',
+  taxi_black: 'assets/figma/taxi_general.png',
+  walker: 'assets/figma/walker_start.svg',
+  card_hana: 'assets/figma/card_hana.png',
+  pin_arrive: 'assets/figma/pin_arrive.png',
+  character_final: 'assets/figma/character_final.png',
+  current_location_start: svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 55">
+    <ellipse cx="21.5" cy="50" rx="9" ry="3" fill="rgba(0,0,0,0.15)"/>
+    <path d="M21.5 3 C11 3 4 11 4 21 C4 34 21.5 50 21.5 50 C21.5 50 39 34 39 21 C39 11 32 3 21.5 3 Z" fill="#e60000"/>
+    <circle cx="21.5" cy="20" r="7" fill="#fff"/>
+  </svg>`)
 };
+
 document.querySelectorAll('img[data-fig]').forEach(img=>{
   const k = img.getAttribute('data-fig');
   if(FIG[k]) img.src = FIG[k];
@@ -532,7 +667,12 @@ function go(id){
   setTimeout(()=>el.classList.remove('fade'), 400);
 
   switch(id){
-    case 'screen-call':           initMapCall(); break;
+    case 'screen-overview':       initMapOverview(); break;
+    case 'screen-taxi-list':      initMapTaxiList(); break;
+    case 'screen-call':
+      resetCallSearch();
+      initMapCall();
+      break;
     case 'screen-route-start':    initMapRouteStart(); break;
     case 'screen-direction-start':
       initMapDirectionStart();
@@ -554,6 +694,13 @@ function go(id){
   }
 }
 
+function collapseCallSearch(){
+  document.getElementById('screen-call')?.classList.add('search-collapsed');
+}
+function resetCallSearch(){
+  document.getElementById('screen-call')?.classList.remove('search-collapsed');
+}
+
 function confirmCall(){
   const ov = document.getElementById('calling-overlay');
   ov.classList.add('show');
@@ -564,10 +711,8 @@ function skipSecondWalk(){ go('screen-final'); }
 
 function runFirstWalkFlow(){
   clearAllTimers();
-  T.push(setTimeout(()=>showAlert(1,'wrong'), 2200));
-  T.push(setTimeout(()=>{ hideAlert(1,'wrong'); showAlert(1,'correct'); }, 4000));
-  T.push(setTimeout(()=>hideAlert(1,'correct'), 5800));
-  T.push(setTimeout(()=>go('screen-taxi-info'), 6200));
+  runWalkAlerts(1);
+  T.push(setTimeout(()=>go('screen-taxi-info'), 11000));
 }
 function runTaxiToArriveFlow(){
   clearAllTimers();
@@ -579,10 +724,20 @@ function runArriveToHandoffFlow(){
 }
 function runSecondWalkFlow(){
   clearAllTimers();
-  T.push(setTimeout(()=>showAlert(2,'wrong'), 2200));
-  T.push(setTimeout(()=>{ hideAlert(2,'wrong'); showAlert(2,'correct'); }, 4000));
-  T.push(setTimeout(()=>hideAlert(2,'correct'), 5800));
-  T.push(setTimeout(()=>go('screen-final'), 6200));
+  runWalkAlerts(2);
+  T.push(setTimeout(()=>go('screen-final'), 11000));
+}
+
+function runWalkAlerts(stage){
+  const firstWrong = stage === 1
+    ? '길 건너편에 있어요<br/>탑승 위치 쪽으로 이동하세요'
+    : '하차 지점을 지나쳤어요<br/>목적지 쪽으로 이동하세요';
+  const secondWrong = '방향이 달라요<br/>왼쪽으로 이동하세요';
+  const correct = '경로에 맞게<br/>잘 가고 있습니다';
+  T.push(setTimeout(()=>showWalkAlert(stage, 'wrong', firstWrong), 2600));
+  T.push(setTimeout(()=>{ hideAlert(stage,'wrong'); showWalkAlert(stage, 'wrong', secondWrong); }, 4800));
+  T.push(setTimeout(()=>{ hideAlert(stage,'wrong'); showWalkAlert(stage, 'correct', correct); }, 7200));
+  T.push(setTimeout(()=>hideAlert(stage,'correct'), 9700));
 }
 
 function showAlert(stage, kind){
@@ -591,14 +746,24 @@ function showAlert(stage, kind){
   el.classList.add('show');
   if(navigator.vibrate){ navigator.vibrate(kind==='wrong' ? [200,100,200,100,200] : [80]); }
 }
+function showWalkAlert(stage, kind, html){
+  const el = document.getElementById(`alert-${kind}-${stage}`);
+  const msg = el?.querySelector('.msg');
+  if(msg) msg.innerHTML = html;
+  showAlert(stage, kind);
+}
 function hideAlert(stage, kind){
   const el = document.getElementById(`alert-${kind}-${stage}`);
   if(el) el.classList.remove('show');
 }
 
 const T = [];
-function clearAllTimers(){ while(T.length){ clearTimeout(T.pop()); } }
-function restart(){ clearAllTimers(); go('screen-call'); }
+let walkRaf = null;
+function clearAllTimers(){
+  while(T.length){ clearTimeout(T.pop()); }
+  if(walkRaf){ cancelAnimationFrame(walkRaf); walkRaf = null; }
+}
+function restart(){ clearAllTimers(); go('screen-overview'); }
 
 // Kakao Maps
 let kakaoReady = false;
@@ -636,17 +801,25 @@ function drawPolyline(containerId, points, opts){
     });
     if(opts?.markers){
       opts.markers.forEach(m=>{
+        const content = m.eta
+          ? `<div class="map-eta-marker"><div class="eta-lbl">${m.label||''}</div><div class="eta-val">${m.eta}</div></div>`
+          : `<div class="map-pin-marker${m.figmaPin ? ' figma-call-pin' : ''}" style="--pin-color:${m.color||'#2d354c'}"><div class="mp-label">${m.label||''}</div><div class="mp-stem"></div><div class="mp-dot"></div></div>`;
         new kakao.maps.CustomOverlay({
           map,
           position: new kakao.maps.LatLng(m.lat, m.lng),
-          content: `<div class="map-pin-marker${m.figmaPin ? ' figma-call-pin' : ''}" style="--pin-color:${m.color||'#2d354c'}"><div class="mp-label">${m.label||''}</div><div class="mp-stem"></div><div class="mp-dot"></div></div>`,
-          yAnchor:m.figmaPin ? 0.934 : 0.892, xAnchor:0.5
+          content,
+          yAnchor:m.eta ? 1.35 : (m.figmaPin ? 0.934 : 0.892),
+          xAnchor:m.eta ? (m.xAnchor ?? 0.5) : 0.5
         });
       });
     }
     const bounds = new kakao.maps.LatLngBounds();
     path.forEach(p=>bounds.extend(p));
-    map.setBounds(bounds, 60, 60, 60, 60);
+    const bp = opts?.boundsPadding;
+    map.setBounds(bounds, bp?bp[0]:60, bp?bp[1]:60, bp?bp[2]:60, bp?bp[3]:60);
+    if(opts?.panBy){
+      setTimeout(()=>map.panBy(opts.panBy.x || 0, opts.panBy.y || 0), 80);
+    }
   });
 }
 function drawMapPoints(containerId, points, opts){
@@ -691,7 +864,7 @@ function drawWalkGuidance(containerId, points, opts){
       strokeOpacity: 0.95,
       strokeStyle: 'solid'
     });
-    new kakao.maps.Polyline({
+    const activeRouteLine = new kakao.maps.Polyline({
       map,
       path,
       strokeWeight: 7,
@@ -699,15 +872,6 @@ function drawWalkGuidance(containerId, points, opts){
       strokeOpacity: 1,
       strokeStyle: 'solid'
     });
-    if(opts?.current){
-      new kakao.maps.CustomOverlay({
-        map,
-        position: new kakao.maps.LatLng(opts.current.lat, opts.current.lng),
-        content: `<img src="${FIG.current_location_start}" alt="" style="width:42.941px;height:54.759px;display:block;pointer-events:none" />`,
-        yAnchor:0.86,
-        xAnchor:0.5
-      });
-    }
     if(opts?.markers){
       opts.markers.forEach(m=>{
         new kakao.maps.CustomOverlay({
@@ -722,7 +886,59 @@ function drawWalkGuidance(containerId, points, opts){
     const bounds = new kakao.maps.LatLngBounds();
     path.forEach(p=>bounds.extend(p));
     map.setBounds(bounds, 70, 46, 190, 46);
+    if(opts?.current){
+      setTimeout(()=>animateWalkCurrent(map, path, opts.duration || 8800, activeRouteLine), 180);
+    }
   });
+}
+function animateWalkCurrent(map, path, duration, activeRouteLine){
+  if(!path.length) return;
+  if(walkRaf){ cancelAnimationFrame(walkRaf); walkRaf = null; }
+  const marker = document.createElement('div');
+  marker.className = 'walk-current-marker';
+  marker.innerHTML = '<div class="pulse"></div><div class="blue-tail"></div><div class="core"></div>';
+  const overlay = new kakao.maps.CustomOverlay({
+    map,
+    position: path[0],
+    content: marker,
+    yAnchor:0.5,
+    xAnchor:0.5
+  });
+  let lastLevel = null;
+  const segments = path.length - 1;
+  const start = performance.now();
+  function step(now){
+    const t = Math.min((now - start) / duration, 1);
+    const scaled = t * segments;
+    const i = Math.min(Math.floor(scaled), segments - 1);
+    const local = scaled - i;
+    const a = path[i];
+    const b = path[i + 1];
+    const lat = a.getLat() + (b.getLat() - a.getLat()) * local;
+    const lng = a.getLng() + (b.getLng() - a.getLng()) * local;
+    const pos = new kakao.maps.LatLng(lat, lng);
+    const angle = Math.atan2(-(b.getLat() - a.getLat()), b.getLng() - a.getLng()) * 180 / Math.PI;
+    const level = t < 0.12 ? 3 : (t < 0.78 ? 2 : 1);
+    marker.style.setProperty('--walk-rotation', `${angle}deg`);
+    overlay.setPosition(pos);
+    if(activeRouteLine){
+      activeRouteLine.setPath([pos, ...path.slice(i + 1)]);
+    }
+    map.setCenter(pos);
+    if(level !== lastLevel){
+      map.setLevel(level, {animate:true});
+      lastLevel = level;
+    }
+    if(t < 1){
+      walkRaf = requestAnimationFrame(step);
+    }else{
+      if(activeRouteLine){
+        activeRouteLine.setPath([]);
+      }
+      walkRaf = null;
+    }
+  }
+  walkRaf = requestAnimationFrame(step);
 }
 function walkRoute(a, b){
   return [a,
@@ -742,6 +958,31 @@ function initMapCall(){
   makeMap('map-call', {lat:(COORDS.origin.lat+COORDS.destination.lat)/2, lng:(COORDS.origin.lng+COORDS.destination.lng)/2}, 4);
   setTimeout(()=>drawPolyline('map-call', driveRoute(COORDS.origin, COORDS.destination), {
     color:'#066aeb', weight:7,
+    panBy:{x:0,y:-104},
+    markers:[
+      {lat:COORDS.origin.lat,lng:COORDS.origin.lng,label:'출발',color:'#2d354c',figmaPin:true},
+      {lat:COORDS.destination.lat,lng:COORDS.destination.lng,label:'도착',color:'#d12020',figmaPin:true}
+    ]
+  }), 200);
+}
+function initMapOverview(){
+  makeMap('map-overview', {lat:(COORDS.origin.lat+COORDS.destination.lat)/2, lng:(COORDS.origin.lng+COORDS.destination.lng)/2}, 4);
+  setTimeout(()=>drawPolyline('map-overview', driveRoute(COORDS.origin, COORDS.destination), {
+    color:'#066aeb', weight:7,
+    panBy:{x:0,y:155},
+    markers:[
+      {lat:COORDS.origin.lat,lng:COORDS.origin.lng,label:'출발',color:'#2d354c',figmaPin:true},
+      {lat:COORDS.destination.lat,lng:COORDS.destination.lng,label:'도착',color:'#d12020',figmaPin:true}
+    ]
+  }), 200);
+}
+function initMapTaxiList(){
+  makeMap('map-taxi-list', {lat:(COORDS.origin.lat+COORDS.destination.lat)/2, lng:(COORDS.origin.lng+COORDS.destination.lng)/2}, 4);
+  setTimeout(()=>drawPolyline('map-taxi-list', driveRoute(COORDS.origin, COORDS.destination), {
+    color:'#066aeb', weight:7,
+    // 패널이 430px로 더 높으므로 bottom 패딩을 크게 줘서
+    // 출발/도착 핀이 패널 위쪽 지도 영역에 모두 보이도록 bounds 보정
+    boundsPadding:[92, 55, 470, 55],
     markers:[
       {lat:COORDS.origin.lat,lng:COORDS.origin.lng,label:'출발',color:'#2d354c',figmaPin:true},
       {lat:COORDS.destination.lat,lng:COORDS.destination.lng,label:'도착',color:'#d12020',figmaPin:true}
@@ -754,7 +995,7 @@ function initMapRouteStart(){
     color:'#066aeb', weight:6,
     markers:[
       {lat:COORDS.origin.lat,lng:COORDS.origin.lng,label:'출발',color:'#2d354c'},
-      {lat:COORDS.pickup.lat,lng:COORDS.pickup.lng,label:'승차',color:'#066aeb'},
+      {lat:COORDS.pickup.lat,lng:COORDS.pickup.lng,label:'승차',eta:'3분 예상',xAnchor:0.535},
     ]
   }), 200);
 }
@@ -782,7 +1023,7 @@ function initMapRouteFinal(){
     color:'#d12020', weight:8,
     markers:[
       {lat:COORDS.dropoff.lat,lng:COORDS.dropoff.lng,label:'하차',color:'#066aeb'},
-      {lat:COORDS.destination.lat,lng:COORDS.destination.lng,label:'도착',color:'#d12020'},
+      {lat:COORDS.destination.lat,lng:COORDS.destination.lng,label:'도착',eta:'11분 예상'},
     ]
   }), 200);
 }
@@ -801,7 +1042,7 @@ async function fetchKakaoDirections(origin, destination, mode){
   return mode==='walking' ? walkRoute(origin,destination) : driveRoute(origin,destination);
 }
 
-window.addEventListener('load', ()=>{ initMapCall(); });
+window.addEventListener('load', ()=>{ initMapOverview(); });
 </script>
 </body>
 </html>
